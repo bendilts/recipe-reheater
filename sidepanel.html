@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root {
+      --bg: #2b2f34;
+      --panel: #353a40;
+      --border: #4a5057;
+      --accent: #ff7a3c;
+      --accent-hover: #ff9a4d;
+      --text: #f4f4f4;
+      --muted: #a8afb6;
+    }
+    html, body {
+      margin: 0;
+    }
+    body {
+      /* Side panel: width is user-resizable — fill it, and the full height. */
+      min-width: 300px;
+      height: 100vh;
+      padding: 16px;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: default;
+      user-select: none;
+    }
+    #reheat-btn {
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    #reheat-btn:hover { background: var(--accent-hover); }
+    #actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #print-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #print-btn:hover { border-color: var(--accent); }
+    #reheat-btn:active { transform: translateY(1px); }
+    #reheat-btn:disabled { opacity: 0.6; cursor: default; }
+    #status {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* When there's nothing to say, give the row to the content below. */
+    #status:empty { display: none; }
+    /* During a scan: silly microwave verb up front, real status pushed to
+       the right edge. */
+    #status.progress {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .status-fun {
+      color: var(--accent-hover);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    /* One quick heating-element pulse: orange to a bit redder and back. The
+       panel re-runs it after a ~1s randomized delay on each animationend. */
+    @keyframes throb {
+      50% { color: #ff5a28; }
+    }
+    .status-detail {
+      margin-left: auto;
+      font-size: 11px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    #bar-fill {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      border-radius: 2px;
+      /* Long enough to glide between the scanner's per-model-call updates. */
+      transition: width 0.6s ease-out;
+    }
+    #tabs {
+      display: flex;
+      gap: 2px;
+      border-bottom: 1px solid var(--border);
+    }
+    #tabs[hidden] { display: none; }
+    .tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    #results, #dev-results {
+      overflow: auto;
+      flex: 1;
+    }
+    #dev-results {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    #dev-results details { margin: 4px 0; padding-left: 10px; }
+    #dev-results summary {
+      cursor: pointer;
+      color: var(--accent-hover);
+      font-weight: 600;
+      margin-left: -10px;
+    }
+    #dev-results ul { margin: 4px 0 8px; padding-left: 20px; }
+    #dev-results li { margin: 2px 0; }
+    .dev-link {
+      color: #8ab4f8;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+    .dev-link:hover { color: #aecbfa; }
+    .dev-muted { color: var(--muted); }
+    .dev-part { margin: 4px 0 4px 12px; }
+    #dev-toolbar {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0 2px;
+    }
+    #dev-copy, #dev-reset {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #dev-copy:hover { background: #454c54; }
+    #dev-reset { color: #f28b82; border-color: #6e4442; }
+    #dev-reset:hover { background: #4a3634; }
+    section { margin-bottom: 16px; }
+    h2 {
+      margin: 4px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-hover);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    td {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 6px 8px;
+      font-size: 12px;
+      line-height: 1.35;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+    td:hover {
+      background: #454c54;
+      outline: 1px solid var(--accent);
+      outline-offset: -1px;
+    }
+    td.ing { text-align: left; }
+    td.step, td.banner { text-align: center; }
+    td.banner {
+      background: #3d4249;
+      font-weight: 600;
+    }
+    td.banner .banner-ing {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 400;
+      background: #2e3338;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+    }
+    td.banner .banner-ing:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    /* Component title ("meringue", "baked pie shell") atop the cell whose
+       step completes a major component of the recipe. */
+    .cell-header {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin-bottom: 3px;
+    }
+    td.step.chain .cell-header { margin: 2px 6px 3px; }
+    /* A folded chain of pass-through steps: the cell is inert, each listed
+       step is its own clickable area. */
+    td.step.chain {
+      cursor: default;
+      padding: 4px;
+    }
+    td.step.chain:hover {
+      background: var(--panel);
+      outline: none;
+    }
+    .chain-part {
+      display: block;
+      padding: 3px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .chain-part + .chain-part { margin-top: 2px; }
+    .chain-part:hover {
+      background: #454c54;
+      outline: 1px solid var(--accent);
+      outline-offset: -1px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Recipe Reheater</h1>
+    <div id="actions">
+      <button id="print-btn" hidden title="Open a printable version of these tables">Print</button>
+      <button id="reheat-btn">Reheat recipe!</button>
+    </div>
+  </header>
+  <div id="status"></div>
+  <div id="bar" hidden><div id="bar-fill"></div></div>
+  <div id="tabs" hidden>
+    <button class="tab active" data-target="results">Recipes</button>
+    <button class="tab" data-target="dev-results">Dev</button>
+  </div>
+  <div id="results"></div>
+  <div id="dev-results" hidden></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

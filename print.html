@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Recipe Reheater — Print</title>
+  <style>
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      margin: 24px auto;
+      max-width: 900px;
+      padding: 0 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: #111;
+    }
+    #toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    #source {
+      font-size: 12px;
+      color: #666;
+      word-break: break-all;
+    }
+    #print-again {
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: #ff7a3c;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #print-again:hover { background: #ff9a4d; }
+    section { margin-bottom: 28px; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    td {
+      border: 1px solid #999;
+      padding: 6px 8px;
+      font-size: 12px;
+      line-height: 1.35;
+      vertical-align: middle;
+    }
+    td.ing { text-align: left; }
+    td.step, td.banner { text-align: center; }
+    td.banner {
+      background: #f1f1f1;
+      font-weight: 600;
+    }
+    td.banner .banner-ing {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 400;
+      border: 1px solid #bbb;
+      border-radius: 10px;
+      color: #555;
+    }
+    td.step.chain { padding: 4px; }
+    .chain-part {
+      display: block;
+      padding: 3px 6px;
+    }
+    .cell-header {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #b4530a;
+      margin-bottom: 3px;
+    }
+    td.step.chain .cell-header { margin: 2px 6px 3px; }
+    #page-text {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 2px solid #ddd;
+    }
+    #page-text h2 {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      color: #666;
+    }
+    #page-text p {
+      margin: 0 0 8px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #333;
+    }
+    @page { margin: 14mm; }
+    @media print {
+      body { margin: 0; max-width: none; }
+      #print-again { display: none; }
+      td { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <a id="source" target="_blank" rel="noopener"></a>
+    <button id="print-again">Print</button>
+  </div>
+  <div id="tables"></div>
+  <div id="page-text" hidden></div>
+  <script type="module" src="js/print.js"></script>
+</body>
+</html>

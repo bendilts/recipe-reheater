@@ -1,0 +1,30 @@
+<!-- viewBox is cropped to the artwork's horizontal extent (x 6–122,
+     including stroke overhang) so the microwave spans the full icon width. -->
+<svg width="128" height="128" viewBox="6 8 116 116" xmlns="http://www.w3.org/2000/svg">
+  <!-- Microwave body -->
+  <rect x="8" y="28" width="112" height="72" rx="10" fill="#3a3f45" stroke="#22262b" stroke-width="4"/>
+
+  <!-- Door -->
+  <rect x="16" y="36" width="66" height="56" rx="6" fill="#4a5057" stroke="#22262b" stroke-width="3"/>
+
+  <!-- Door window with warm glow -->
+  <rect x="22" y="42" width="54" height="44" rx="4" fill="#1a1d21"/>
+  <rect x="26" y="46" width="46" height="36" rx="3" fill="#ff9a4d"/>
+  <rect x="26" y="64" width="46" height="18" rx="3" fill="#ff7a3c"/>
+
+  <!-- Door handle -->
+  <rect x="86" y="36" width="5" height="56" rx="2.5" fill="#c7ccd1"/>
+
+  <!-- Control panel -->
+  <rect x="96" y="36" width="18" height="56" rx="4" fill="#20242a"/>
+  <!-- Digital display -->
+  <rect x="99" y="41" width="12" height="9" rx="2" fill="#ff7a3c"/>
+  <!-- Buttons -->
+  <circle cx="105" cy="60" r="4" fill="#c7ccd1"/>
+  <circle cx="105" cy="72" r="4" fill="#c7ccd1"/>
+  <rect x="100" y="81" width="10" height="7" rx="2" fill="#c7ccd1"/>
+
+  <!-- Feet -->
+  <rect x="18" y="100" width="14" height="6" rx="3" fill="#22262b"/>
+  <rect x="96" y="100" width="14" height="6" rx="3" fill="#22262b"/>
+</svg>

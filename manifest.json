@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Recipe Reheater",
+  "version": "1.0.0",
+  "description": "Scans the current page for recipes with Gemini Nano and shows a navigable ingredient/step timeline table.",
+  "minimum_chrome_version": "138",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Recipe Reheater",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

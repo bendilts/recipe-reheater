@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandma Dot's From-Scratch Lemon Meringue Pie – The Buttered Nest</title>
+<style>
+  :root {
+    --pink: #e8a0a8;
+    --deep-pink: #c96f79;
+    --cream: #fdf8f0;
+    --brown: #5a4636;
+    --gold: #d9a441;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.75;
+  }
+  .top-bar {
+    background: var(--deep-pink);
+    color: #fff;
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 8px;
+  }
+  header.masthead {
+    text-align: center;
+    padding: 36px 20px 18px;
+    background: #fff;
+    border-bottom: 3px double var(--pink);
+  }
+  .site-title {
+    font-family: 'Snell Roundhand', 'Brush Script MT', cursive;
+    font-size: 56px;
+    color: var(--deep-pink);
+    font-weight: normal;
+  }
+  .site-tagline {
+    font-style: italic;
+    color: #a08a76;
+    margin-top: 4px;
+  }
+  nav.main-nav {
+    background: #fff;
+    text-align: center;
+    padding: 12px 0 16px;
+    border-bottom: 1px solid #eadfd2;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  nav.main-nav a { color: var(--brown); text-decoration: none; margin: 0 14px; }
+  nav.main-nav a:hover { color: var(--deep-pink); }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+  .breadcrumbs {
+    font-family: Arial, sans-serif; font-size: 12px; color: #b0a090; margin-bottom: 18px;
+  }
+  .breadcrumbs a { color: #b0a090; }
+  h1.post-title {
+    font-size: 40px; line-height: 1.2; margin-bottom: 10px; font-weight: normal;
+  }
+  .post-meta {
+    font-family: Arial, sans-serif; font-size: 13px; color: #a08a76; margin-bottom: 8px;
+  }
+  .post-meta a { color: var(--deep-pink); }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+  .jump-row { margin: 18px 0 26px; }
+  .jump-btn {
+    display: inline-block; background: var(--deep-pink); color: #fff;
+    font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none; padding: 10px 22px;
+    border-radius: 4px; margin-right: 10px;
+  }
+  .jump-btn.secondary { background: #fff; color: var(--deep-pink); border: 1px solid var(--deep-pink); }
+  figure { margin: 28px 0; }
+  figure svg { width: 100%; height: auto; border-radius: 6px; display: block; }
+  figcaption {
+    font-family: Arial, sans-serif; font-size: 12px; font-style: italic;
+    color: #a08a76; text-align: center; margin-top: 8px;
+  }
+  article p { margin: 0 0 22px; font-size: 18px; }
+  article h2 {
+    font-size: 28px; font-weight: normal; margin: 40px 0 16px; color: var(--deep-pink);
+  }
+  .ad-box {
+    background: #f1e9dd; border: 1px dashed #d5c6b2; text-align: center;
+    font-family: Arial, sans-serif; font-size: 11px; color: #b0a090;
+    letter-spacing: 2px; text-transform: uppercase; padding: 60px 20px; margin: 34px 0;
+  }
+  .pull-quote {
+    border-left: 4px solid var(--pink); padding: 6px 0 6px 22px; margin: 30px 0;
+    font-style: italic; font-size: 21px; color: #8a6f5c;
+  }
+  .tip-box {
+    background: #fdeef0; border: 1px solid var(--pink); border-radius: 6px;
+    padding: 20px 24px; margin: 30px 0; font-size: 17px;
+  }
+  .tip-box strong { color: var(--deep-pink); }
+  /* ---- recipe card ---- */
+  .recipe-card {
+    border: 2px solid var(--pink); border-radius: 8px; background: #fff;
+    padding: 34px 38px; margin: 50px 0;
+  }
+  .recipe-card h2.card-title {
+    font-size: 32px; margin: 0 0 6px; color: var(--brown);
+  }
+  .card-meta {
+    font-family: Arial, sans-serif; font-size: 13px; color: #a08a76;
+    border-top: 1px solid #f0e4d4; border-bottom: 1px solid #f0e4d4;
+    padding: 12px 0; margin: 18px 0 24px; display: flex; flex-wrap: wrap; gap: 8px 28px;
+  }
+  .card-meta span strong { color: var(--brown); display: block; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }
+  .recipe-card h3 {
+    font-family: Arial, sans-serif; font-size: 15px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--deep-pink); margin: 26px 0 12px;
+  }
+  .recipe-card h4 {
+    font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--brown); margin: 18px 0 8px;
+  }
+  .recipe-card ul { list-style: none; }
+  .recipe-card ul li {
+    padding: 7px 0 7px 26px; position: relative; font-size: 17px;
+    border-bottom: 1px dotted #f0e4d4;
+  }
+  .recipe-card ul li::before {
+    content: ''; position: absolute; left: 2px; top: 15px; width: 9px; height: 9px;
+    border: 2px solid var(--pink); border-radius: 50%;
+  }
+  .recipe-card ol { counter-reset: step; list-style: none; }
+  .recipe-card ol li {
+    counter-increment: step; position: relative; padding: 10px 0 10px 44px; font-size: 17px;
+  }
+  .recipe-card ol li::before {
+    content: counter(step); position: absolute; left: 0; top: 10px;
+    width: 28px; height: 28px; background: var(--deep-pink); color: #fff;
+    border-radius: 50%; font-family: Arial, sans-serif; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-notes { background: var(--cream); border-radius: 6px; padding: 16px 20px; margin-top: 22px; font-size: 15px; }
+  .author-bio {
+    display: flex; gap: 20px; align-items: center; background: #fff;
+    border: 1px solid #eadfd2; border-radius: 8px; padding: 24px; margin: 50px 0 40px;
+  }
+  .author-bio .avatar { flex: 0 0 84px; }
+  .author-bio p { font-size: 15px; margin: 0; }
+  .comments h2 { font-size: 26px; color: var(--deep-pink); font-weight: normal; margin-bottom: 20px; }
+  .comment { border-bottom: 1px solid #eadfd2; padding: 18px 0; }
+  .comment .who { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; }
+  .comment .when { font-family: Arial, sans-serif; font-size: 11px; color: #b0a090; margin-left: 8px; font-weight: normal; }
+  .comment p { font-size: 15px; margin: 6px 0 0; }
+  footer.site-footer {
+    background: var(--deep-pink); color: #fff; text-align: center;
+    font-family: Arial, sans-serif; font-size: 12px; padding: 30px 20px; letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">✨ NEW! My “Sunday Suppers” e-book is here — 30 cozy recipes the whole family will beg for! ✨</div>
+
+<header class="masthead">
+  <div class="site-title">The Buttered Nest</div>
+  <div class="site-tagline">— faith, family &amp; whatever’s in the oven —</div>
+</header>
+
+<nav class="main-nav">
+  <a href="#">Home</a>
+  <a href="#">Recipes</a>
+  <a href="#">Motherhood</a>
+  <a href="#">Farmhouse Life</a>
+  <a href="#">Shop</a>
+  <a href="#">About Me</a>
+</nav>
+
+<main>
+  <div class="breadcrumbs"><a href="#">Home</a> » <a href="#">Recipes</a> » <a href="#">Desserts</a> » Grandma Dot’s From-Scratch Lemon Meringue Pie</div>
+
+  <article>
+    <h1 class="post-title">Grandma Dot’s From-Scratch Lemon Meringue Pie</h1>
+    <div class="post-meta">
+      By <a href="#">Melissa Hartwell</a> · Published April 14, 2024 · Updated March 3, 2026 · <a href="#">142 Comments</a>
+    </div>
+    <div class="post-meta"><span class="stars">★★★★★</span> 4.9 from 87 votes</div>
+
+    <div class="jump-row">
+      <a class="jump-btn" href="#recipe">Jump to Recipe</a>
+      <a class="jump-btn secondary" href="#">Pin It for Later</a>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Whole lemon meringue pie with toasted meringue peaks">
+        <defs>
+          <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7e9d4"/><stop offset="1" stop-color="#e8d3b4"/>
+          </linearGradient>
+          <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3e2c3"/>
+          </linearGradient>
+          <radialGradient id="lem" cx="0.5" cy="0.35" r="0.8">
+            <stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f4c430"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#bg1)"/>
+        <ellipse cx="400" cy="330" rx="330" ry="70" fill="#d8b98e" opacity="0.5"/>
+        <ellipse cx="400" cy="320" rx="310" ry="62" fill="#fff" opacity="0.85"/>
+        <path d="M120 300 Q130 250 180 245 L620 245 Q670 250 680 300 Q690 330 650 335 L150 335 Q110 330 120 300 Z" fill="#d99e4a"/>
+        <path d="M130 300 Q140 260 185 256 L615 256 Q660 260 670 300 L668 310 132 310 Z" fill="#e8b566"/>
+        <rect x="150" y="240" width="500" height="26" fill="url(#lem)"/>
+        <path d="M150 250
+                 Q170 180 200 210 Q215 160 245 200 Q265 150 295 195 Q320 145 350 190
+                 Q375 140 405 190 Q430 145 460 195 Q485 150 515 200 Q540 155 565 205
+                 Q590 170 615 215 Q640 195 650 250 Z" fill="url(#mer)"/>
+        <path d="M200 210 Q215 160 245 200" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+        <path d="M350 190 Q375 140 405 190" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+        <path d="M515 200 Q540 155 565 205" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+        <circle cx="655" cy="150" r="38" fill="url(#lem)"/>
+        <circle cx="700" cy="180" r="30" fill="url(#lem)"/>
+        <ellipse cx="655" cy="150" rx="38" ry="38" fill="none" stroke="#dcae2f" stroke-width="2" opacity="0.6"/>
+        <path d="M115 160 q18 -30 40 -8 q-14 26 -40 8" fill="#7da85b"/>
+        <path d="M100 190 q22 -24 44 -2 q-18 24 -44 2" fill="#93b96f"/>
+        <text x="400" y="425" text-anchor="middle" font-family="Georgia" font-size="15" fill="#8a6f5c" font-style="italic">The pie that started it all — golden peaks, sunshine filling, flaky crust.</text>
+      </svg>
+      <figcaption>Six inches of pure sunshine. Grandma Dot would insist you use a glass pie plate.</figcaption>
+    </figure>
+
+    <p>If you’ve been around The Buttered Nest for any length of time, you already know that my Grandma Dot is basically the patron saint of this little corner of the internet. She raised six kids on a dairy farm outside Chillicothe, Ohio, kept a garden that could feed half the county, and never once — not once, y’all — served a dessert that came from a box. So when I tell you that this lemon meringue pie is <em>her</em> lemon meringue pie, I need you to understand the weight of that statement.</p>
+
+    <p>I was maybe seven years old the first time she let me help. It was Easter weekend, and I remember standing on the yellow step stool in her kitchen — the one with the little cornflower decals that my Aunt Carol has now — watching her separate eggs with one hand while she told me about the time her own mother entered this exact pie in the Ross County Fair and lost to a woman who, and I quote, “bought her lemons pre-juiced, bless her heart.” Grandma Dot never forgave the judges. She also never changed the recipe, because as she liked to say, “the pie wasn’t the problem.”</p>
+
+    <p>My husband Derek proposed to me approximately forty minutes after his first slice of this pie. I am not saying those two events are related. I am also not <em>not</em> saying that.</p>
+
+    <div class="pull-quote">“The pie wasn’t the problem.” — Grandma Dot, every Thanksgiving from 1974 to 2011</div>
+
+    <p>Now, I know what some of you are thinking, because I get the emails every single spring: <em>Melissa, can’t I just use a store-bought crust? Can’t I use bottled lemon juice? Can’t I use that meringue powder stuff?</em> And listen — this is a judgment-free nest. If it’s Tuesday and the twins have soccer and you’ve got a church potluck at six, you do what you have to do. But if you have ever wanted to know what lemon meringue pie tasted like in 1962, on a farmhouse table, with real cream in the coffee and real butter in the crust, then just this once, I’m asking you to trust the process. All of it. The chilling, the tempering, the sealing-the-meringue-to-the-crust part that everyone skips (and then emails me about weeping meringue — we’ll get there).</p>
+
+    <div class="ad-box">Advertisement</div>
+
+    <h2>Why This Recipe Works (And Why Yours Might Not Have)</h2>
+
+    <p>Lemon meringue pie has a reputation for being fussy, and I’ll be honest with you: it earned that reputation. But every single “fussy” part has a reason behind it, and once you understand the why, the pie stops fighting you. I spent an entire week in 2019 making this pie eleven times — Derek has never been happier and my cholesterol has never been the same — so that I could tell you exactly where things go sideways.</p>
+
+    <p>First, the filling. A proper lemon filling is a cornstarch custard, and cornstarch is a diva. It needs to come to a full, honest boil to thicken — not a shy simmer — but if you dump your egg yolks straight into that hot pan, you will be making lemon scrambled eggs, sweetie. That’s why we temper: a little hot mixture whisked into the yolks first, then everything back into the pan. It feels like an extra step until you’ve seen the alternative.</p>
+
+    <p>Second, the meringue. Weeping (that sad puddle under the meringue) happens when the meringue goes on top of a filling that’s gone cold. Shrinking happens when the meringue isn’t sealed to the crust all the way around. So we do it the way Grandma Dot did: the filling goes into the crust piping hot, the meringue goes on immediately, and you anchor that meringue to the crust like your county fair ribbon depends on it. Because it does.</p>
+
+    <div class="tip-box"><strong>Melissa’s Tip:</strong> Separate your eggs while they’re cold (the yolks hold together better), but let the whites sit on the counter a good half hour before you whip them. Room-temperature whites whip up fluffier, fuller, and about twice as forgiving.</div>
+
+    <figure>
+      <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bowl of whipped meringue with a whisk">
+        <defs>
+          <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbeff1"/><stop offset="1" stop-color="#f0d9dc"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="340" fill="url(#bg2)"/>
+        <ellipse cx="400" cy="290" rx="270" ry="34" fill="#c9a0a6" opacity="0.35"/>
+        <path d="M190 190 Q190 290 400 290 Q610 290 610 190 Z" fill="#e8a0a8"/>
+        <path d="M190 190 L610 190 Q610 205 595 208 L205 208 Q190 205 190 190 Z" fill="#d98f98"/>
+        <path d="M210 190 Q230 120 270 160 Q290 105 330 150 Q360 95 400 145 Q440 100 470 150 Q505 110 530 160 Q565 130 590 190 Z" fill="#fffdf7"/>
+        <path d="M330 150 Q360 95 400 145" fill="none" stroke="#e8dcc8" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+        <g transform="rotate(24 620 90)">
+          <rect x="612" y="20" width="14" height="90" rx="7" fill="#b0876a"/>
+          <path d="M619 110 C 585 150 585 205 619 225 C 653 205 653 150 619 110" fill="none" stroke="#c9c9c9" stroke-width="6"/>
+          <path d="M619 110 C 600 150 600 205 619 225 C 638 205 638 150 619 110" fill="none" stroke="#dcdcdc" stroke-width="5"/>
+        </g>
+        <text x="400" y="325" text-anchor="middle" font-family="Georgia" font-size="14" fill="#8a6f5c" font-style="italic">Stiff, glossy peaks — when the whisk leaves a trail that stands up and salutes, you’re there.</text>
+      </svg>
+      <figcaption>This is what “stiff, glossy peaks” looks like. If it slides, keep whipping.</figcaption>
+    </figure>
+
+    <h2>A Word About the Crust (Don’t Skip This Part)</h2>
+
+    <p>I can hear the groans from here, but a from-scratch all-butter crust is honestly the easiest part of this whole pie, and it’s the part people remember. The secret is temperature, not technique: cold butter, ice water, and a light hand. You want to see actual pieces of butter in your dough — little flat shingles about the size of a nickel. Those melt in the oven and puff the layers apart, and that’s where flake comes from. If your dough looks perfectly smooth and uniform like Play-Doh, I’m sorry to say you’ve overworked it, and your crust will be sturdy the way a saltine is sturdy.</p>
+
+    <p>And because this filling never goes back in the oven for long, we blind-bake the crust all the way — fully golden, fully crisp — before the filling ever touches it. Pie weights, dried beans, or that jar of pennies your kids collect all work fine. (Wrap the pennies in foil. Ask me how I know.)</p>
+
+    <div class="ad-box">Advertisement</div>
+
+    <h2>What You’ll Need</h2>
+
+    <p>Nothing exotic here, I promise — this is farmhouse cooking. You’ll want a 9-inch pie plate (glass if you have it, so you can check the bottom crust), a medium saucepan with a heavy bottom, a whisk you trust, and a hand mixer or stand mixer for the meringue. Beyond that, it’s pantry staples and about five real lemons. Please, please use real lemons. The zest carries oils that bottled juice simply does not have, and this pie is a lemon delivery vehicle. This is the lemon’s big day.</p>
+
+    <p>One more thing before we get to the recipe card, because y’all know I can’t help myself: this pie wants to be made on a dry day if you can swing it. Meringue is mostly air and sugar, and sugar drinks humidity straight out of the sky. If it’s pouring rain, the pie will still taste like heaven, but your peaks may go a little soft by day two. Grandma Dot checked the barometer. I check my weather app. The tradition lives on.</p>
+
+    <h2 id="recipe" style="margin-top:50px;">The Recipe</h2>
+
+    <div class="recipe-card">
+      <h2 class="card-title">Grandma Dot’s From-Scratch Lemon Meringue Pie</h2>
+      <div class="post-meta"><span class="stars">★★★★★</span> 4.9 from 87 votes</div>
+      <p style="font-size:16px; margin:10px 0 0;">A true from-scratch lemon meringue pie: flaky all-butter crust, bright silky lemon filling made with real lemons, and a mile-high toasted meringue. Just like a 1960s Ohio farmhouse Easter.</p>
+
+      <div class="card-meta">
+        <span><strong>Prep Time</strong> 45 minutes</span>
+        <span><strong>Cook Time</strong> 40 minutes</span>
+        <span><strong>Chill Time</strong> 4 hours</span>
+        <span><strong>Servings</strong> 8 slices</span>
+        <span><strong>Course</strong> Dessert</span>
+      </div>
+
+      <h3>Ingredients</h3>
+
+      <h4>For the crust</h4>
+      <ul>
+        <li>1¼ cups all-purpose flour, plus more for rolling</li>
+        <li>1 tablespoon granulated sugar</li>
+        <li>½ teaspoon fine salt</li>
+        <li>½ cup (1 stick) cold unsalted butter, cut into ½-inch cubes</li>
+        <li>4 to 6 tablespoons ice water</li>
+      </ul>
+
+      <h4>For the lemon filling</h4>
+      <ul>
+        <li>1⅓ cups granulated sugar</li>
+        <li>⅓ cup cornstarch</li>
+        <li>¼ teaspoon fine salt</li>
+        <li>1½ cups cold water</li>
+        <li>5 large egg yolks, lightly beaten (save the whites!)</li>
+        <li>1 tablespoon finely grated lemon zest (from about 2 lemons)</li>
+        <li>½ cup freshly squeezed lemon juice (from 4 to 5 lemons)</li>
+        <li>3 tablespoons unsalted butter, cut into pieces</li>
+      </ul>
+
+      <h4>For the meringue</h4>
+      <ul>
+        <li>5 large egg whites, at room temperature</li>
+        <li>½ teaspoon cream of tartar</li>
+        <li>⅔ cup granulated sugar</li>
+        <li>½ teaspoon vanilla extract</li>
+      </ul>
+
+      <h3>Instructions</h3>
+      <ol>
+        <li>Make the crust: In a large bowl, whisk together the flour, 1 tablespoon sugar, and ½ teaspoon salt. Scatter the cold butter cubes over the top and work them in with your fingertips or a pastry blender until the mixture looks like coarse crumbs with some nickel-sized flakes of butter still visible.</li>
+        <li>Drizzle in 4 tablespoons of the ice water and stir gently with a fork just until the dough begins to clump, adding more water a teaspoon at a time only if it looks dry. Gather the dough into a disk, wrap it, and refrigerate for at least 1 hour.</li>
+        <li>On a lightly floured surface, roll the chilled dough into a 12-inch circle and ease it into a 9-inch pie plate. Trim the overhang to 1 inch, tuck it under, and crimp the edge. Freeze the shell for 20 minutes while the oven heats to 400°F.</li>
+        <li>Line the frozen shell with parchment, fill with pie weights or dried beans, and bake for 18 minutes. Remove the parchment and weights and bake another 8 to 10 minutes, until the crust is golden all over. Set aside while you make the filling, and reduce the oven to 350°F.</li>
+        <li>Make the filling: In a medium heavy-bottomed saucepan, whisk together 1⅓ cups sugar, the cornstarch, and ¼ teaspoon salt. Gradually whisk in the cold water until smooth. Set the pan over medium heat and cook, whisking constantly, until the mixture comes to a full boil and turns thick and translucent, about 6 to 8 minutes.</li>
+        <li>Temper the yolks: whisk about ½ cup of the hot mixture into the beaten egg yolks, then scrape the warmed yolks back into the saucepan, whisking the whole time. Return to a gentle boil and cook 2 minutes more, still whisking.</li>
+        <li>Remove the pan from the heat and stir in the lemon zest, lemon juice, and 3 tablespoons butter until the butter melts and the filling is smooth and glossy. Cover the pan to keep the filling hot while you whip the meringue — hot filling is what glues the meringue on.</li>
+        <li>Make the meringue: In a spotlessly clean bowl, beat the egg whites and cream of tartar on medium speed until foamy. With the mixer running, add the ⅔ cup sugar one tablespoon at a time, then the vanilla, and beat on high until the meringue holds stiff, glossy peaks.</li>
+        <li>Pour the hot lemon filling into the baked crust. Immediately spoon the meringue over the filling, spreading it all the way to the crust on every side so it seals completely, then swoop the top into peaks with the back of a spoon.</li>
+        <li>Bake at 350°F for 12 to 15 minutes, until the peaks are toasted golden brown. Cool the pie on a rack for 1 hour, then refrigerate uncovered at least 3 hours before slicing with a wet knife.</li>
+      </ol>
+
+      <div class="card-notes">
+        <strong>Grandma Dot’s Notes:</strong> Don’t open the fridge door more than you must while the pie sets — she was adamant about this and I’ve never dared test it. Leftovers keep, loosely tented, for 2 days, though the meringue is proudest on day one. And if your meringue weeps a little anyway? Salt the tears with a pretty pie server and nobody will say a word.
+      </div>
+    </div>
+
+    <div class="author-bio">
+      <div class="avatar">
+        <svg viewBox="0 0 84 84" width="84" height="84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Author avatar">
+          <circle cx="42" cy="42" r="42" fill="#e8a0a8"/>
+          <circle cx="42" cy="34" r="15" fill="#fdf8f0"/>
+          <path d="M14 76 Q42 46 70 76 Z" fill="#fdf8f0"/>
+        </svg>
+      </div>
+      <p><strong>Hi, I’m Melissa!</strong> Wife to Derek, mama to three wild blessings, and keeper of Grandma Dot’s recipe box. Around here we believe dinner tastes better with a story attached. <a href="#" style="color:var(--deep-pink);">Read my story →</a></p>
+    </div>
+
+    <section class="comments">
+      <h2>142 Comments</h2>
+      <div class="comment">
+        <span class="who">KarenInKentucky <span class="when">March 12, 2026</span></span>
+        <p>Made this for my book club and three people asked for the recipe before we even discussed the book. The tempering trick changed my life. Five stars isn’t enough!</p>
+      </div>
+      <div class="comment">
+        <span class="who">BakingDad_Tom <span class="when">February 28, 2026</span></span>
+        <p>First meringue that didn’t weep on me. Sealing it to the crust while the filling is hot really is the whole ballgame. Thank you Grandma Dot, wherever you are.</p>
+      </div>
+      <div class="comment">
+        <span class="who">Melissa Hartwell <span class="when">February 28, 2026</span></span>
+        <p>Tom, she would have LOVED you. Thanks for baking along! 💛</p>
+      </div>
+      <div class="comment">
+        <span class="who">gluten_free_gina <span class="when">February 20, 2026</span></span>
+        <p>Any chance this works with a 1:1 GF flour blend for the crust?</p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  © 2026 The Buttered Nest · Recipes, farmhouse ramblings &amp; too many lemons · Privacy · Contact
+</footer>
+
+</body>
+</html>
